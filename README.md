@@ -17,12 +17,27 @@ A small, working BitTorrent-style system. A lightweight **tracker** helps peers 
 | | |
 |---|---|
 | Architecture and protocol | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Who owns which file | [docs/WORK_DISTRIBUTION.md](docs/WORK_DISTRIBUTION.md) |
-| Per-member study notes and viva questions | [docs/briefs/](docs/briefs/) |
+| Who owns which file | [WORK_DISTRIBUTION.md](minitorrent/docs/WORK_DISTRIBUTION.md) |
+| Per-member study notes and viva questions | [docs/briefs/](minitorrent/docs/briefs/) |
 
 ---
 
-## 1. The app (recommended)
+## ⬇️ Releases (ready-made Windows app)
+
+**[Minitorrent Beta V0.1 (pre-release)](https://github.com/JuniJaved01/Minitorrent/releases/tag/beta)**: no Python or other dependencies needed.
+
+1. Open the release link above and download the files under **Assets**.
+2. Double-click `minitorrent.exe` (or `run_minitorrent.bat`).
+3. Your browser opens **http://localhost:9090** (the next free port if it is busy).
+4. Choose **Server** or **Client**.
+
+All versions are listed on the [Releases page](https://github.com/JuniJaved01/Minitorrent/releases).
+
+> Metrics document (.docx): will be added later.
+
+---
+
+## 1. The app (run from source)
 
 Requires **Python 3.10+**. No Node.js, no Docker, no internet needed (fonts are bundled).
 
@@ -160,7 +175,7 @@ The tests cover: folder sharing, metadata download, device list and disconnect (
 
 Sample result (one run on one machine; run it yourself for the report):
 
-![Experiment](experiments/results/strategy_vs_peers.png)
+![Experiment](minitorrent/experiments/results/strategy_vs_peers.png)
 
 ## 7. Settings (environment variables)
 
@@ -197,15 +212,15 @@ minitorrent/
   requirements.txt, README.md                               Hamza
 ```
 
-## 9. Team
+## 9. Team: who did what
 
-| Member | Roll No. | Module |
-|---|---|---|
-| Arbab Rahim Ullah Jan | 22I-2726 | Tracker and storage |
-| Muhammad Maaz | 22P-9040 | Chunking, integrity and tests |
-| Mian Muhammad Ayaan | 22P-9149 | Protocol and peer networking |
-| Muhammad Junaid Javed Khan | 22P-9163 | Download engine |
-| Muhammad Hamza Khan | 22P-9178 | Dashboard, setup and report |
+| Member | Roll No. | Module | Work |
+|---|---|---|---|
+| Arbab Rahim Ullah Jan | 22I-2726 | Tracker and storage | `tracker/`: peer registry, tracker server, SQLite storage, HTTP API |
+| Muhammad Maaz | 22P-9040 | Chunking, integrity and tests | `peer/chunks.py`, `tests/`, `tools/make_test_file.py`, `conftest.py` |
+| Mian Muhammad Ayaan | 22P-9149 | Protocol and peer networking | `common/config.py`, `common/protocol.py`, `peer/network.py`, `peer/main.py` |
+| Muhammad Junaid Javed Khan | 22P-9163 | Download engine | `peer/downloader.py`, `peer/strategy.py`, `experiments/` |
+| Muhammad Hamza Khan | 22P-9178 | Dashboard, setup and report | `dashboard/app.py`, demo scripts, Docker, `requirements.txt`, README, final report |
 
 ## 10. Changing the UI
 
